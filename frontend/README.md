@@ -39,6 +39,6 @@ src/
 
 | Variable | Default | Notes |
 | :--- | :--- | :--- |
-| `VITE_API_BASE_URL` | `/api/v1` | REST base URL (proxied in dev; set Render URL + `/api/v1` on Cloudflare) |
+| `VITE_API_BASE_URL` | *(empty → `/api/v1`)* | Backend origin only (e.g. `https://pocket-cart.onrender.com`); `/api/v1` is appended automatically |
 | `VITE_API_TIMEOUT_MS` | `15000` | Optional request timeout in ms |
 | `VITE_SOCKET_URL` | *(auto-derived)* | Optional override; derived automatically from `VITE_API_BASE_URL` origin |
