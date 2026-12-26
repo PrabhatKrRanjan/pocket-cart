@@ -5,35 +5,39 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #f2f4f7;
+  /* Quiet Retail palette — calm alabaster, hairline stone borders, restrained cobalt */
+  --color-canvas: #f8f8f6;
   --color-surface: #ffffff;
-  --color-surface-subtle: #eaeef4;
-  --color-border: rgba(16, 24, 40, 0.08);
-  --color-border-strong: rgba(16, 24, 40, 0.14);
+  --color-surface-subtle: #f1f0ec;
+  --color-border: #e7e6e1;
+  --color-border-strong: #d4d3cc;
 
-  --color-ink: #101828;
-  --color-ink-secondary: #475467;
-  --color-ink-muted: #667085;
+  --color-ink: #171715;
+  --color-ink-secondary: #52514c;
+  --color-ink-muted: #76756e;
 
-  --color-brand-50: #edf4ff;
-  --color-brand-100: #d9e8ff;
-  --color-brand-200: #b2d1ff;
-  --color-brand-500: #1a75ff;
-  --color-brand-600: #0066ff;
-  --color-brand-700: #0052cc;
-  --color-brand-800: #003d99;
+  /* Warm terracotta accent — refined modern retail, zero harsh blue or neon green */
+  --color-brand-50: #fff4ed;
+  --color-brand-100: #ffe6d5;
+  --color-brand-200: #fdba8c;
+  --color-brand-500: #d94e1f;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+  --color-brand-800: #7c2d12;
 
-  --color-emerald-50: #e9f7f1;
-  --color-emerald-600: #0a7f5a;
-  --color-emerald-700: #076447;
+  /* Muted sage strictly for confirmed / delivered status */
+  --color-emerald-50: #eff5f1;
+  --color-emerald-600: #2f6f4e;
+  --color-emerald-700: #255a3e;
 
-  --color-amber-50: #fff6e6;
-  --color-amber-500: #d97706;
-  --color-amber-700: #a15204;
+  /* Warm amber-bronze for calm inline discounts & ratings */
+  --color-amber-50: #fdf5ee;
+  --color-amber-500: #b45309;
+  --color-amber-700: #9a3412;
 
-  --color-rose-50: #fff0f2;
-  --color-rose-600: #e11d48;
-  --color-rose-700: #be123c;
+  --color-rose-50: #fdf1f2;
+  --color-rose-600: #be2d45;
+  --color-rose-700: #9f2036;
 }
 
 @layer base {
@@ -48,10 +52,6 @@
     margin: 0;
     min-height: 100dvh;
     background-color: var(--color-canvas);
-    background-image:
-      radial-gradient(60rem 36rem at 8% -6%, rgba(0, 102, 255, 0.045), transparent 60%),
-      radial-gradient(48rem 28rem at 92% 4%, rgba(16, 185, 129, 0.035), transparent 58%);
-    background-attachment: fixed;
   }
 
   h1,
@@ -61,94 +61,58 @@
   }
 }
 
-/* Soft Ceramic Bento — Double-bezel (Doppelrand) hardware framing */
-.ceramic-tray {
-  border-radius: 1.75rem;
-  background: rgba(255, 255, 255, 0.62);
-  padding: 0.375rem;
-  box-shadow:
-    inset 0 0 0 1px rgba(16, 24, 40, 0.06),
-    0 2px 6px rgba(16, 24, 40, 0.03),
-    0 18px 42px -22px rgba(16, 24, 40, 0.14);
-}
-
-.ceramic-core {
-  border-radius: calc(1.75rem - 0.375rem);
+/* Unified Quiet Retail surface primitives */
+.surface-card {
+  border-radius: 1rem;
   background: var(--color-surface);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(16, 24, 40, 0.045);
-}
-
-.ceramic-card {
-  border-radius: 1.5rem;
-  background: var(--color-surface);
-  border: 1px solid rgba(16, 24, 40, 0.065);
-  box-shadow:
-    0 1px 2px rgba(16, 24, 40, 0.025),
-    0 12px 30px -18px rgba(16, 24, 40, 0.12);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px rgba(23, 23, 21, 0.03);
   transition:
-    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms ease;
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.ceramic-card-hover:hover {
-  transform: translateY(-3px);
-  border-color: rgba(0, 102, 255, 0.24);
-  box-shadow:
-    0 2px 6px rgba(16, 24, 40, 0.04),
-    0 20px 44px -20px rgba(0, 62, 155, 0.16);
+.surface-card-hover:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 8px 24px -16px rgba(23, 23, 21, 0.14);
 }
 
-.ceramic-pill-nav {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    0 0 0 1px rgba(16, 24, 40, 0.06),
-    0 4px 10px -2px rgba(16, 24, 40, 0.04),
-    0 20px 42px -20px rgba(16, 24, 40, 0.16);
-}
-
-/* Soft pastel product wells so white DummyJSON shots float seamlessly */
-.well-blue {
-  background: linear-gradient(155deg, #eef4ff 0%, #e4eeff 100%);
-}
-.well-mint {
-  background: linear-gradient(155deg, #edf7f3 0%, #e1f2eb 100%);
-}
-.well-peach {
-  background: linear-gradient(155deg, #fdf2ee 0%, #f7e8e2 100%);
-}
-.well-slate {
-  background: linear-gradient(155deg, #f3f5f8 0%, #eaedf3 100%);
+/* Calm, uniform stone product stage so cutouts blend cleanly without rainbow boxes */
+.product-well {
+  background-color: #f4f4f0;
 }
 
 /* Custom sleek horizontal scrollbar for product rails */
 .pocket-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #c5cedb transparent;
+  scrollbar-color: #d0cfc8 transparent;
 }
 
 .pocket-scrollbar::-webkit-scrollbar {
-  height: 7px;
-  width: 7px;
+  height: 6px;
+  width: 6px;
 }
 
 .pocket-scrollbar::-webkit-scrollbar-track {
-  background: rgba(16, 24, 40, 0.05);
-  border-radius: 9999px;
+  background: transparent;
 }
 
 .pocket-scrollbar::-webkit-scrollbar-thumb {
-  background: #c5cedb;
+  background: #d0cfc8;
   border-radius: 9999px;
 }
 
 .pocket-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #0066ff;
+  background: var(--color-brand-600);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes toast-shrink {
@@ -168,7 +132,7 @@
 @keyframes fade-up-soft {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -177,21 +141,15 @@
 }
 
 .animate-fade-up {
-  animation: fade-up-soft 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fade-up-soft 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
-  .ceramic-card {
+  .surface-card {
     animation: none;
     transition: none;
   }
-}
-
-body[data-summary-open='true'] .chat-fab {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
 }
 
 .pocket-select {

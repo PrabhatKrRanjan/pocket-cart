@@ -29,7 +29,7 @@ export function ConfigTable<TRow>({
 
   if (isLoading) {
     return (
-      <div className="ceramic-card space-y-2 p-4">
+      <div className="surface-card space-y-2 p-4">
         {[1, 2, 3, 4, 5].map((i) => (
           <Skeleton key={i} className="h-12 w-full" />
         ))}
@@ -42,7 +42,7 @@ export function ConfigTable<TRow>({
   }
 
   return (
-    <div className="ceramic-card overflow-x-auto">
+    <div className="surface-card overflow-x-auto">
       <table id={config.id} className="w-full min-w-[640px] border-collapse text-sm">
         <thead>
           <tr className="border-b border-border bg-surface-subtle/70">

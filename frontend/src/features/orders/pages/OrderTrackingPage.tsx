@@ -117,7 +117,7 @@ export default function OrderTrackingPage() {
               >
                 {order.trackingCode}
                 <CopyIcon className="h-3.5 w-3.5" weight="bold" />
-                {copied && <span className="text-emerald-700">Copied</span>}
+                {copied && <span className="text-brand-700">Copied</span>}
               </button>
             </div>
           </div>

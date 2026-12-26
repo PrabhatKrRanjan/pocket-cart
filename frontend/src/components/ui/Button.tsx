@@ -12,12 +12,12 @@ const BASE =
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-ink text-white shadow-[0_6px_16px_-8px_rgba(16,24,40,0.55)] hover:bg-[#1d2939] focus-visible:outline-ink',
+    'bg-brand-600 text-white shadow-[0_4px_12px_-6px_rgba(194,65,12,0.45)] hover:bg-brand-700 focus-visible:outline-brand-600',
   brand:
-    'bg-brand-600 text-white shadow-[0_8px_20px_-8px_rgba(0,102,255,0.55)] hover:bg-brand-700 focus-visible:outline-brand-600',
-  secondary: 'bg-surface-subtle text-ink hover:bg-border-strong/60 focus-visible:outline-brand-600',
+    'bg-brand-600 text-white shadow-[0_4px_12px_-6px_rgba(194,65,12,0.45)] hover:bg-brand-700 focus-visible:outline-brand-600',
+  secondary: 'bg-surface-subtle text-ink hover:bg-border focus-visible:outline-brand-600',
   outline:
-    'bg-surface text-ink ring-1 ring-inset ring-border-strong hover:bg-surface-subtle hover:ring-ink/25 focus-visible:outline-brand-600',
+    'bg-surface text-ink ring-1 ring-inset ring-border-strong hover:bg-surface-subtle focus-visible:outline-brand-600',
   danger: 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600',
   ghost: 'text-ink-secondary hover:bg-surface-subtle hover:text-ink focus-visible:outline-brand-600',
 };

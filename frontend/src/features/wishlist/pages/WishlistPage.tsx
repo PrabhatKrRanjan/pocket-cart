@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { HeartIcon, ShoppingBagIcon, TrashIcon } from '@phosphor-icons/react';
+import { HeartIcon, ShoppingCartIcon, TrashIcon } from '@phosphor-icons/react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -62,10 +62,10 @@ export default function WishlistPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
-            <Card key={item.productId} className="ceramic-card-hover flex flex-col overflow-hidden p-2.5">
+            <Card key={item.productId} className="surface-card-hover flex flex-col overflow-hidden">
               <Link
                 to={ROUTES.product(item.product.slug)}
-                className="well-slate relative aspect-[5/4] overflow-hidden rounded-2xl p-4"
+                className="product-well relative aspect-[5/4] overflow-hidden p-4"
               >
                 <img
                   src={item.product.thumbnail}
@@ -73,7 +73,7 @@ export default function WishlistPage() {
                   className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105"
                 />
               </Link>
-              <div className="flex flex-1 flex-col px-2 pt-3 pb-1.5">
+              <div className="flex flex-1 flex-col p-3.5">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
                   {item.product.brand}
                 </p>
@@ -105,7 +105,7 @@ export default function WishlistPage() {
                       })
                     }
                   >
-                    <ShoppingBagIcon className="h-3.5 w-3.5" weight="bold" />
+                    <ShoppingCartIcon className="h-3.5 w-3.5" weight="bold" />
                     Move to cart
                   </Button>
                   <IconButton

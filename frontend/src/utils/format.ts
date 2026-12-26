@@ -6,10 +6,6 @@ export function setActiveCurrency(currency: CurrencyCode): void {
   activeCurrency = currency;
 }
 
-export function getActiveCurrency(): CurrencyCode {
-  return activeCurrency;
-}
-
 export function formatMoney(usdCents: number, currency: CurrencyCode = activeCurrency): string {
   const meta = getCurrencyMeta(currency);
   const converted = (usdCents / 100) * meta.rateFromUsd;

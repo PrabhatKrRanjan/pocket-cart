@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT } from '../../config/constants.js';
 
-export const productSortOptions = [
+const productSortOptions = [
   'featured',
   'price_asc',
   'price_desc',
@@ -44,7 +44,7 @@ export const listProductsSchema = {
     .strict(),
 };
 
-export const specInputSchema = z
+const specInputSchema = z
   .object({
     group: z.string().trim().min(1).max(60),
     label: z.string().trim().min(1).max(80),
@@ -52,7 +52,7 @@ export const specInputSchema = z
   })
   .strict();
 
-export const sellerOfferInputSchema = z
+const sellerOfferInputSchema = z
   .object({
     sellerId: z.string().min(1),
     price: z.coerce.number().positive(),

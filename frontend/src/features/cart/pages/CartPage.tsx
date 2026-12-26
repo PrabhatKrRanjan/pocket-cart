@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRightIcon,
   HeartIcon,
-  ShoppingBagIcon,
+  ShoppingCartIcon,
   TagIcon,
   TrashIcon,
   TruckIcon,
@@ -85,7 +85,7 @@ export default function CartPage() {
         <EmptyState
           title={MESSAGES.empty.cart}
           description="Explore curated products or move favorites over from your wishlist."
-          icon={<ShoppingBagIcon className="h-6 w-6 text-brand-600" weight="duotone" />}
+          icon={<ShoppingCartIcon className="h-6 w-6 text-brand-600" weight="duotone" />}
           action={
             <div className="flex flex-wrap gap-2">
               <Link to={ROUTES.products} className={buttonClasses()}>

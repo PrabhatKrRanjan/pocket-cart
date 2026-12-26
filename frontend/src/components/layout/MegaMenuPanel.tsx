@@ -26,9 +26,9 @@ export function MegaMenuPanel({
     <div
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className="ceramic-tray absolute inset-x-0 top-[calc(100%+10px)] z-50 hidden lg:block"
+      className="absolute inset-x-0 top-full z-50 hidden border-b border-border bg-surface shadow-[0_24px_48px_-24px_rgba(23,23,21,0.18)] lg:block"
     >
-      <div className="ceramic-core grid grid-cols-[1fr_270px] gap-8 p-7">
+      <div className="grid grid-cols-[1fr_270px] gap-8 p-7">
         <div className="grid grid-cols-3 gap-x-8 gap-y-6">
           {groups.map(({ group, items }) => (
             <div key={group} className="space-y-2">
@@ -63,7 +63,7 @@ export function MegaMenuPanel({
             onClick={onClose}
             className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-all hover:border-brand-200 hover:shadow-lg"
           >
-            <div className="well-blue relative h-44 w-full shrink-0 overflow-hidden p-4">
+            <div className="product-well relative h-44 w-full shrink-0 overflow-hidden p-4">
               <img
                 src={spotlightDeal.thumbnail}
                 alt={spotlightDeal.title}
@@ -71,8 +71,8 @@ export function MegaMenuPanel({
                 className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
               />
               {spotlightDeal.discountPercent > 0 && (
-                <span className="absolute top-3 left-3 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                  {spotlightDeal.discountPercent}% OFF
+                <span className="absolute top-3 left-3 rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-inset ring-border">
+                  {spotlightDeal.discountPercent}% off
                 </span>
               )}
             </div>

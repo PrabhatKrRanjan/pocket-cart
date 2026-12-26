@@ -90,11 +90,11 @@ export function SearchAutocomplete({ className }: SearchAutocompleteProps) {
             setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Search phones, shoes, watches..."
+          placeholder="Search products, brands..."
           aria-label="Search products"
           aria-expanded={open && shouldFetch}
           aria-autocomplete="list"
-          className="pocket-search h-10 w-full rounded-full border border-transparent bg-surface-subtle/85 pr-10 pl-10 text-sm text-ink transition-all placeholder:text-ink-muted focus:border-brand-300 focus:bg-surface focus:ring-4 focus:ring-brand-50 focus:outline-none"
+          className="pocket-search h-8.5 w-full rounded-full border border-border bg-canvas pr-8 pl-9 text-xs text-ink transition-colors placeholder:text-ink-muted focus:border-brand-600 focus:bg-surface focus:outline-none sm:h-10 sm:pr-10 sm:pl-10 sm:text-sm"
         />
         {query && (
           <button
@@ -188,7 +188,7 @@ export function SearchAutocomplete({ className }: SearchAutocompleteProps) {
                           {formatMoney(product.basePriceCents)}
                         </p>
                         {product.discountPercent > 0 && (
-                          <p className="text-[10px] font-bold text-emerald-700">
+                          <p className="text-[10px] font-semibold text-amber-700">
                             {product.discountPercent}% off
                           </p>
                         )}

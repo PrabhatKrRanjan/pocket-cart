@@ -32,7 +32,7 @@ export function OrderPricingSummary({
         </div>
       )}
       {productDiscountCents > 0 ? (
-        <div className="flex justify-between text-emerald-700">
+        <div className="flex justify-between text-amber-700">
           <dt>Product discount</dt>
           <dd className="font-mono tabular-nums">-{formatMoney(productDiscountCents)}</dd>
         </div>
@@ -43,7 +43,7 @@ export function OrderPricingSummary({
         </div>
       )}
       {couponDiscountCents > 0 && (
-        <div className="flex justify-between text-emerald-700">
+        <div className="flex justify-between text-amber-700">
           <dt>Coupon{couponCode ? ` (${couponCode})` : ''}</dt>
           <dd className="font-mono tabular-nums">-{formatMoney(couponDiscountCents)}</dd>
         </div>

@@ -29,7 +29,6 @@ function resolveSocketUrl(explicitUrl: string | undefined, apiBaseUrl: string): 
 const apiBaseUrl = resolveApiBaseUrl(parsed.data.VITE_API_BASE_URL);
 
 export const env = {
-  appName: 'PocketCart',
   apiBaseUrl,
   apiTimeoutMs: parsed.data.VITE_API_TIMEOUT_MS,
   socketUrl: resolveSocketUrl(parsed.data.VITE_SOCKET_URL, apiBaseUrl),

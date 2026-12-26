@@ -118,7 +118,7 @@ export function ProductChatPanel({ productId, productTitle }: ProductChatPanelPr
             Ask real-time questions about <strong className="text-ink">{productTitle}</strong>.
           </p>
         </div>
-        <Badge tone="success">Live Room</Badge>
+        <Badge tone="brand">Live Room</Badge>
       </div>
 
       <Card className="overflow-hidden">
@@ -137,7 +137,7 @@ export function ProductChatPanel({ productId, productTitle }: ProductChatPanelPr
                   <div className="mb-1 flex items-center gap-1.5 text-[11px]">
                     <span className="font-semibold text-ink">{msg.senderName}</span>
                     {isSeller && (
-                      <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 font-semibold text-emerald-700">
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-50 px-1.5 py-0.5 font-semibold text-brand-700">
                         <SealCheckIcon className="h-3 w-3" weight="fill" />
                         {msg.senderRole}
                       </span>
@@ -148,9 +148,9 @@ export function ProductChatPanel({ productId, productTitle }: ProductChatPanelPr
                     className={cn(
                       'max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[70%]',
                       isMine
-                        ? 'rounded-br-sm bg-ink text-white'
+                        ? 'rounded-br-sm bg-brand-600 text-white'
                         : isSeller
-                          ? 'rounded-bl-sm border border-emerald-200 bg-emerald-50 text-ink'
+                          ? 'rounded-bl-sm border border-brand-200 bg-brand-50/70 text-ink'
                           : 'rounded-bl-sm border border-border bg-surface text-ink',
                     )}
                   >

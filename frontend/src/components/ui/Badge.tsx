@@ -4,12 +4,12 @@ import { cn } from '@/utils/cn';
 export type BadgeTone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'dark';
 
 const TONE_MAP: Record<BadgeTone, string> = {
-  neutral: 'bg-surface-subtle text-ink-secondary ring-ink/[0.06]',
+  neutral: 'bg-surface-subtle text-ink-secondary ring-border',
   brand: 'bg-brand-50 text-brand-700 ring-brand-200/70',
   success: 'bg-emerald-50 text-emerald-700 ring-emerald-600/15',
   warning: 'bg-amber-50 text-amber-700 ring-amber-500/20',
   danger: 'bg-rose-50 text-rose-700 ring-rose-600/15',
-  dark: 'bg-ink text-white ring-ink',
+  dark: 'bg-surface-subtle text-ink ring-border-strong',
 };
 
 export interface BadgeProps {

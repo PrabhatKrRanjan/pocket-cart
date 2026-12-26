@@ -62,8 +62,8 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
         ))}
       </div>
 
-      <div className="ceramic-tray relative flex-1">
-        <div className="ceramic-core relative overflow-hidden">
+      <div className="surface-card relative flex-1 overflow-hidden">
+        <div>
         {zoom.isZoomed ? (
           <div
             role="img"
@@ -71,7 +71,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
             onClick={zoom.handleImageClick}
             onMouseMove={zoom.handlePointerMove}
             onTouchMove={zoom.handleTouchMove}
-            className="well-slate relative aspect-square w-full cursor-zoom-out touch-none overflow-hidden select-none"
+            className="product-well relative aspect-square w-full cursor-zoom-out touch-none overflow-hidden select-none"
           >
             <img
               src={safeImages[activeIndex]}
@@ -95,7 +95,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
               <div
                 key={`${src}-main-${idx}`}
                 onClick={zoom.handleImageClick}
-                className="well-slate relative aspect-square w-full shrink-0 snap-center cursor-zoom-in"
+                className="product-well relative aspect-square w-full shrink-0 snap-center cursor-zoom-in"
               >
                 <img src={src} alt={`${title} view ${idx + 1}`} loading="eager" className="h-full w-full object-contain p-6 mix-blend-multiply" />
               </div>
@@ -182,8 +182,8 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
 
         {zoom.isZoomed ? (
           <div className="pointer-events-none absolute right-0 bottom-3 left-0 flex justify-center">
-            <span className="rounded-full bg-ink/80 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
-              Move pointer over image to inspect • Click to reset
+            <span className="rounded-full border border-border bg-surface/95 px-3 py-1 text-[11px] font-medium text-ink-secondary shadow-xs backdrop-blur-xs">
+              Move pointer over image to inspect · Click to reset
             </span>
           </div>
         ) : (

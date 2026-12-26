@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { COUNTRY_CODES, CURRENCY_CODES } from '../../config/currencies.js';
 
-export const addressBodySchema = z
+const addressBodySchema = z
   .object({
     label: z.string().trim().min(1).max(40),
     fullName: z.string().trim().min(2).max(100),

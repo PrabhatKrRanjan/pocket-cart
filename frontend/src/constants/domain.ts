@@ -1,16 +1,13 @@
-export const USER_ROLES = ['CUSTOMER', 'SELLER', 'ADMIN'] as const;
-export type UserRole = (typeof USER_ROLES)[number];
+export type UserRole = 'CUSTOMER' | 'SELLER' | 'ADMIN';
 
-export const ORDER_STATUSES = [
-  'PLACED',
-  'CONFIRMED',
-  'PACKED',
-  'SHIPPED',
-  'OUT_FOR_DELIVERY',
-  'DELIVERED',
-  'CANCELLED',
-] as const;
-export type OrderStatus = (typeof ORDER_STATUSES)[number];
+export type OrderStatus =
+  | 'PLACED'
+  | 'CONFIRMED'
+  | 'PACKED'
+  | 'SHIPPED'
+  | 'OUT_FOR_DELIVERY'
+  | 'DELIVERED'
+  | 'CANCELLED';
 
 export const TRACKING_STEPS: readonly { status: OrderStatus; label: string; hint: string }[] = [
   { status: 'PLACED', label: 'Placed', hint: 'Order received' },

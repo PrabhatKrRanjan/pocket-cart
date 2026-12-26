@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { defineForm } from '@/components/form/types';
+import { defineForm, type FieldConfig } from '@/components/form/types';
 import { COUNTRY_SELECT_OPTIONS } from '@/config/currencies';
 
-export const loginSchema = z.object({
+const loginSchema = z.object({
   email: z.string().trim().email('Enter a valid email address.'),
   password: z.string().min(1, 'Enter your password.'),
 });
@@ -30,54 +30,59 @@ export const loginForm = defineForm({
   ],
 });
 
-export const registerSchema = z.object({
+const registerSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters.'),
   email: z.string().trim().email('Enter a valid email address.'),
   phone: z.string().trim().optional().default(''),
   country: z.enum(['IN', 'US', 'GB', 'EU', 'AE', 'SG', 'CA', 'AU', 'JP']),
   password: z.string().min(8, 'Password must be at least 8 characters.'),
-  accountType: z.enum(['CUSTOMER', 'SELLER']),
 });
+
+type RegisterValues = z.infer<typeof registerSchema>;
+
+const REGISTER_FIELDS: readonly FieldConfig<RegisterValues>[] = [
+  { name: 'name', type: 'text', label: 'Full name', placeholder: 'Ananya Sharma', colSpan: 2 },
+  { name: 'email', type: 'email', label: 'Email address', placeholder: 'you@example.com', colSpan: 2 },
+  {
+    name: 'country',
+    type: 'select',
+    label: 'Country & pricing currency',
+    hint: 'Sets how prices are displayed.',
+    options: COUNTRY_SELECT_OPTIONS,
+  },
+  { name: 'phone', type: 'text', label: 'Mobile number (optional)', placeholder: '+91 98765 43210' },
+  {
+    name: 'password',
+    type: 'password',
+    label: 'Password',
+    placeholder: 'Minimum 8 characters',
+    autoComplete: 'new-password',
+    colSpan: 2,
+  },
+];
+
+const REGISTER_DEFAULTS: RegisterValues = {
+  name: '',
+  email: '',
+  phone: '',
+  country: 'IN',
+  password: '',
+};
 
 export const registerForm = defineForm({
   id: 'register-form',
   schema: registerSchema,
   columns: 2,
-  defaultValues: {
-    name: '',
-    email: '',
-    phone: '',
-    country: 'IN',
-    password: '',
-    accountType: 'CUSTOMER',
-  },
+  defaultValues: REGISTER_DEFAULTS,
   submitLabel: 'Create account',
-  fields: [
-    { name: 'name', type: 'text', label: 'Full name', placeholder: 'Ananya Sharma', colSpan: 2 },
-    { name: 'email', type: 'email', label: 'Email address', placeholder: 'ananya@example.com', colSpan: 2 },
-    {
-      name: 'country',
-      type: 'select',
-      label: 'Country & pricing currency',
-      hint: 'Sets how product prices and totals are displayed across PocketCart.',
-      options: COUNTRY_SELECT_OPTIONS,
-    },
-    { name: 'phone', type: 'text', label: 'Mobile number (optional)', placeholder: '+91 98765 43210' },
-    {
-      name: 'password',
-      type: 'password',
-      label: 'Password',
-      placeholder: 'Minimum 8 characters',
-      autoComplete: 'new-password',
-    },
-    {
-      name: 'accountType',
-      type: 'select',
-      label: 'Account type',
-      options: [
-        { value: 'CUSTOMER', label: 'Shopper account' },
-        { value: 'SELLER', label: 'Seller account (Portal access)' },
-      ],
-    },
-  ],
+  fields: REGISTER_FIELDS,
+});
+
+export const sellerRegisterForm = defineForm({
+  id: 'seller-register-form',
+  schema: registerSchema,
+  columns: 2,
+  defaultValues: REGISTER_DEFAULTS,
+  submitLabel: 'Create seller account',
+  fields: REGISTER_FIELDS,
 });

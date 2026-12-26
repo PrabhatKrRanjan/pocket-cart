@@ -36,7 +36,7 @@ export function PriceTag({
         </span>
       )}
       {discountPercent !== undefined && discountPercent > 0 && (
-        <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700">
+        <span className="text-xs font-semibold text-amber-700">
           {discountPercent}% off
         </span>
       )}

@@ -5,10 +5,10 @@ import { Spinner } from './Spinner';
 export type IconButtonTone = 'neutral' | 'danger' | 'brand' | 'solid' | 'ghost' | 'ghostDanger';
 
 const TONE_MAP: Record<IconButtonTone, string> = {
-  neutral: 'border border-border text-ink-secondary hover:border-brand-600 hover:text-brand-600',
-  danger: 'border border-border text-ink-secondary hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600',
+  neutral: 'border border-border bg-surface text-ink-secondary hover:border-brand-600 hover:text-brand-600',
+  danger: 'border border-border bg-surface text-ink-secondary hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600',
   brand: 'border border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100',
-  solid: 'bg-ink text-white hover:bg-brand-600',
+  solid: 'border border-border bg-surface text-ink shadow-xs hover:border-brand-600 hover:bg-brand-600 hover:text-white',
   ghost: 'text-ink-secondary hover:bg-surface-subtle hover:text-ink',
   ghostDanger: 'text-ink-secondary hover:bg-rose-50 hover:text-rose-600',
 };

@@ -1,36 +1,24 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShieldCheckIcon, ShoppingBagIcon, StorefrontIcon, UserIcon } from '@phosphor-icons/react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { StorefrontIcon } from '@phosphor-icons/react';
 import { RenderForm } from '@/components/form/RenderForm';
-import { Card } from '@/components/ui/Card';
 import { loginForm } from '@/config/forms/auth.form';
 import { ROUTES } from '@/config/routes';
 import { useLoginMutation } from '../authApi';
+import { AuthSplitCard } from '../components/AuthSplitCard';
 
-const DEMO_ACCOUNTS = [
-  {
-    label: 'Customer',
-    email: 'ananya@pocketcart.demo',
-    note: 'Shop, wishlist, checkout & track',
-    icon: UserIcon,
-  },
-  {
-    label: 'Seller',
-    email: 'seller@pocketcart.demo',
-    note: 'Storefront + Seller Portal',
-    icon: StorefrontIcon,
-  },
-  {
-    label: 'Admin',
-    email: 'admin@pocketcart.demo',
-    note: 'Full Portal + Dummy API import',
-    icon: ShieldCheckIcon,
-  },
-] as const;
+const DEV_DEMO_ACCOUNTS = import.meta.env.DEV
+  ? ([
+      { label: 'Customer', email: 'ananya@pocketcart.demo' },
+      { label: 'Seller', email: 'seller@pocketcart.demo' },
+      { label: 'Admin', email: 'admin@pocketcart.demo' },
+    ] as const)
+  : [];
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const [login, { isLoading }] = useLoginMutation();
   const [preset, setPreset] = useState<{ key: number; email: string; password: string }>({
     key: 0,
@@ -38,14 +26,14 @@ export default function LoginPage() {
     password: '',
   });
 
-  const redirectTo =
-    (location.state as { from?: string } | null)?.from ?? ROUTES.home;
+  const isSellerMode = searchParams.get('role') === 'seller';
+  const redirectTo = (location.state as { from?: string } | null)?.from ?? ROUTES.home;
 
   const handleSubmit = async (values: { email: string; password: string }) => {
     const res = await login(values);
     if ('data' in res) {
       const role = res.data?.data.user.role;
-      if (redirectTo === ROUTES.home && (role === 'SELLER' || role === 'ADMIN')) {
+      if (isSellerMode || (redirectTo === ROUTES.home && (role === 'SELLER' || role === 'ADMIN'))) {
         navigate(ROUTES.portal, { replace: true });
       } else {
         navigate(redirectTo, { replace: true });
@@ -54,50 +42,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 py-8 lg:grid-cols-2 lg:py-14">
-      <div className="space-y-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-          <ShoppingBagIcon className="h-3.5 w-3.5" weight="fill" />
-          PocketCart Account
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-          Sign in to save wishlists, chat with sellers, and track every order live.
-        </h1>
-        <p className="text-sm leading-relaxed text-ink-secondary">
-          Use one of the seeded demo accounts below to explore the full buyer journey or jump straight into the Seller & Admin Portal.
-        </p>
-
-        <div className="grid gap-2.5 sm:grid-cols-3">
-          {DEMO_ACCOUNTS.map(({ label, email, note, icon: Icon }) => (
-            <button
-              key={email}
-              type="button"
-              onClick={() =>
-                setPreset({
-                  key: Date.now(),
-                  email,
-                  password: 'PocketDemo@123',
-                })
-              }
-              className="flex cursor-pointer flex-col items-start rounded-xl border border-border bg-surface p-3.5 text-left transition-all hover:border-brand-600 hover:bg-brand-50/40"
-            >
-              <Icon className="h-5 w-5 text-brand-600" weight="duotone" />
-              <span className="mt-2 text-sm font-bold text-ink">{label}</span>
-              <span className="mt-0.5 text-[11px] text-ink-secondary">{note}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <Card className="p-6 sm:p-8">
-        <h2 className="mb-1 text-xl font-bold text-ink">Welcome back</h2>
-        <p className="mb-6 text-sm text-ink-secondary">
-          New to PocketCart?{' '}
-          <Link to={ROUTES.register} className="font-semibold text-brand-700 hover:underline">
-            Create an account
-          </Link>
-        </p>
-
+    <AuthSplitCard
+      variant={isSellerMode ? 'seller' : 'shopper'}
+      title={isSellerMode ? 'Seller Login' : 'Login'}
+      subtitle={
+        isSellerMode
+          ? 'Access your Seller Portal to manage products, offers, and orders.'
+          : 'Get access to your Orders, Wishlist and Recommendations.'
+      }
+    >
+      <div className="space-y-5">
         <RenderForm
           key={preset.key}
           config={loginForm}
@@ -106,10 +60,68 @@ export default function LoginPage() {
           onSubmit={handleSubmit}
         />
 
-        <p className="mt-4 text-center font-mono text-[11px] text-ink-muted">
-          Demo password: PocketDemo@123
-        </p>
-      </Card>
-    </div>
+        {import.meta.env.DEV && DEV_DEMO_ACCOUNTS.length > 0 && (
+          <div className="rounded-xl border border-dashed border-border-strong bg-canvas px-3.5 py-2.5">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+              Local Dev Quick Fill
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {DEV_DEMO_ACCOUNTS.map(({ label, email }) => (
+                <button
+                  key={email}
+                  type="button"
+                  onClick={() =>
+                    setPreset({ key: Date.now(), email, password: 'PocketDemo@123' })
+                  }
+                  className="cursor-pointer rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink transition-colors hover:border-brand-600 hover:text-brand-600"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-8 space-y-3 border-t border-border pt-5 text-center text-sm">
+        {isSellerMode ? (
+          <>
+            <p className="text-ink-secondary">
+              New seller?{' '}
+              <Link
+                to={ROUTES.sellerRegister}
+                className="font-semibold text-brand-600 hover:underline"
+              >
+                Register as a seller
+              </Link>
+            </p>
+            <p className="text-xs text-ink-muted">
+              Shopping instead?{' '}
+              <Link to={ROUTES.login} className="font-semibold text-ink hover:underline">
+                Go to shopper login
+              </Link>
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="text-ink-secondary">
+              New to PocketCart?{' '}
+              <Link to={ROUTES.register} className="font-semibold text-brand-600 hover:underline">
+                Create an account
+              </Link>
+            </p>
+            <div className="pt-1">
+              <Link
+                to={ROUTES.sellerLogin}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-1.5 text-xs font-semibold text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
+              >
+                <StorefrontIcon className="h-3.5 w-3.5" weight="regular" />
+                Sign in as a seller
+              </Link>
+            </div>
+          </>
+        )}
+      </div>
+    </AuthSplitCard>
   );
 }

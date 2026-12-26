@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { ROUTES } from '@/config/routes';
+import { useGetCartQuery } from '@/features/cart/cartApi';
 import { useGetWishlistQuery } from '@/features/wishlist/wishlistApi';
 import { useCommerceActions } from '@/hooks/useCommerceActions';
 import { useCurrency } from '@/hooks/useCurrency';
@@ -27,6 +28,7 @@ export default function ProductDetailPage() {
   const product = data?.data;
   const { data: recRes } = useGetRecommendationsQuery(product?.id ?? '', { skip: !product?.id });
   const { data: wishlistRes } = useGetWishlistQuery(undefined, { skip: !token });
+  const { data: cartRes } = useGetCartQuery(undefined, { skip: !token });
 
   const [selectedSellerId, setSelectedSellerId] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
@@ -72,6 +74,7 @@ export default function ProductDetailPage() {
   const activeOffer =
     product.sellerOffers.find((o) => o.sellerId === selectedSellerId) ?? product.sellerOffers[0];
   const isWishlisted = wishlistRes?.data.productIds.includes(product.id) ?? false;
+  const isInCart = cartRes?.data.items.some((item) => item.productId === product.id) ?? false;
   const similarProducts = recRes?.data.similar ?? [];
   const boughtTogether = recRes?.data.boughtTogether ?? [];
 
@@ -91,7 +94,7 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="space-y-10 pb-28">
+    <div className="space-y-8 pb-20 sm:space-y-10 sm:pb-24">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-secondary">
         <Link to={ROUTES.home} className="hover:text-brand-700">Home</Link>
         <span>/</span>
@@ -182,7 +185,7 @@ export default function ProductDetailPage() {
         product={product}
         activeOffer={activeOffer}
         quantity={quantity}
-        onQuantityChange={setQuantity}
+        isInCart={isInCart}
         isWishlisted={isWishlisted}
         onToggleWishlist={() => void toggleWishlist(product.id, activeOffer?.sellerId)}
         onAddToCart={() => handleAddToCart()}

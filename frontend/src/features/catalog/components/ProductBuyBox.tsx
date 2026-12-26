@@ -4,7 +4,7 @@ import {
   LightningIcon,
   SealCheckIcon,
   ShieldCheckIcon,
-  ShoppingBagIcon,
+  ShoppingCartIcon,
   StorefrontIcon,
   TruckIcon,
 } from '@phosphor-icons/react';
@@ -91,7 +91,7 @@ export function ProductBuyBox({
                 <StorefrontIcon className="h-4 w-4 text-brand-600" weight="fill" />
                 {activeOffer.seller?.name ?? 'Verified Seller'}
                 {activeOffer.seller?.verified && (
-                  <SealCheckIcon className="h-4 w-4 text-emerald-600" weight="fill" />
+                  <SealCheckIcon className="h-4 w-4 text-brand-600" weight="fill" />
                 )}
               </span>
               <button
@@ -110,7 +110,7 @@ export function ProductBuyBox({
                 </span>
               </p>
               <p className="flex items-center gap-1.5">
-                <ShieldCheckIcon className="h-4 w-4 shrink-0 text-emerald-600" weight="duotone" />
+                <ShieldCheckIcon className="h-4 w-4 shrink-0 text-ink-muted" weight="duotone" />
                 <span className="truncate">{activeOffer.returnPolicy}</span>
               </p>
             </div>
@@ -124,20 +124,20 @@ export function ProductBuyBox({
             max={Math.max(1, Math.min(20, activeOffer?.stock ?? product.totalStock))}
             onChange={onQuantityChange}
           />
-          <span className="text-xs font-semibold text-emerald-700">
+          <span className={availableStock > 0 ? 'text-xs font-medium text-ink-secondary' : 'text-xs font-semibold text-rose-600'}>
             {availableStock > 0 ? `${availableStock} available` : 'Out of stock'}
           </span>
         </div>
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <Button
-            variant="primary"
+            variant="outline"
             size="lg"
             isLoading={isAddingToCart}
             disabled={!activeOffer || availableStock <= 0}
             onClick={onAddToCart}
           >
-            <ShoppingBagIcon className="h-4.5 w-4.5" weight="bold" />
+            <ShoppingCartIcon className="h-4.5 w-4.5" weight="regular" />
             Add to cart
           </Button>
           <Button
@@ -166,7 +166,7 @@ export function ProductBuyBox({
           <ul className="space-y-1.5">
             {product.highlights.slice(0, 4).map((item) => (
               <li key={item} className="flex items-start gap-2 text-xs text-ink">
-                <CheckCircleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" weight="fill" />
+                <CheckCircleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" weight="fill" />
                 <span>{item}</span>
               </li>
             ))}

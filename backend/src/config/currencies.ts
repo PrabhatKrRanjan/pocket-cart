@@ -1,4 +1,4 @@
-export const SUPPORTED_COUNTRIES = [
+const SUPPORTED_COUNTRIES = [
   { code: 'IN', name: 'India', currency: 'INR', symbol: '₹', locale: 'en-IN', rateFromUsd: 92.87 },
   { code: 'US', name: 'United States', currency: 'USD', symbol: '$', locale: 'en-US', rateFromUsd: 1 },
   { code: 'GB', name: 'United Kingdom', currency: 'GBP', symbol: '£', locale: 'en-GB', rateFromUsd: 0.79 },

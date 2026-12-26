@@ -12,15 +12,6 @@ export const ORDER_STATUSES = [
 ] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
-export const TRACKING_PROGRESSION: readonly OrderStatus[] = [
-  'PLACED',
-  'CONFIRMED',
-  'PACKED',
-  'SHIPPED',
-  'OUT_FOR_DELIVERY',
-  'DELIVERED',
-];
-
 export const PAYMENT_METHODS = ['UPI', 'CARD', 'COD'] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 

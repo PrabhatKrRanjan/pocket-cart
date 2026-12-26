@@ -71,7 +71,7 @@ export function SellerComparison({
                         {offer.seller?.name ?? 'Verified Seller'}
                       </span>
                       {offer.seller?.verified && (
-                        <SealCheckIcon className="h-4 w-4 text-emerald-600" weight="fill" />
+                        <SealCheckIcon className="h-4 w-4 text-brand-600" weight="fill" />
                       )}
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
@@ -97,7 +97,7 @@ export function SellerComparison({
                     />
                     <div className="mt-1.5 flex flex-wrap gap-1">
                       {isLowest ? (
-                        <Badge tone="success">Lowest Price</Badge>
+                        <Badge tone="brand">Lowest Price</Badge>
                       ) : (
                         <span className="font-mono text-[11px] text-ink-muted">
                           +{formatMoney(priceDelta)} vs lowest
@@ -129,7 +129,7 @@ export function SellerComparison({
                           style={cssVars({ '--stk': `${stockPct}%` })}
                           className={cn(
                             'h-full w-[var(--stk)] rounded-full',
-                            offer.stock <= 8 ? 'bg-amber-500' : 'bg-emerald-600',
+                            offer.stock <= 8 ? 'bg-amber-500' : 'bg-brand-600',
                           )}
                         />
                       </div>
@@ -138,7 +138,7 @@ export function SellerComparison({
                       </span>
                     </div>
                     <p className="flex items-start gap-1.5 text-xs text-ink-secondary">
-                      <ShieldCheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" weight="duotone" />
+                      <ShieldCheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted" weight="duotone" />
                       <span>{offer.warranty} • {offer.returnPolicy}</span>
                     </p>
                     {offer.codAvailable && (
@@ -202,14 +202,14 @@ export function SellerComparison({
                       {offer.seller?.name ?? 'Verified Seller'}
                     </span>
                     {offer.seller?.verified && (
-                      <SealCheckIcon className="h-4 w-4 text-emerald-600" weight="fill" />
+                      <SealCheckIcon className="h-4 w-4 text-brand-600" weight="fill" />
                     )}
                   </div>
                   <p className="text-[11px] text-ink-secondary">
                     {(offer.seller?.rating ?? 4.6).toFixed(1)} ★ • {offer.seller?.dispatchCity ?? 'Hub'}
                   </p>
                 </div>
-                {isLowest && <Badge tone="success">Lowest</Badge>}
+                {isLowest && <Badge tone="brand">Lowest</Badge>}
               </div>
 
               <PriceTag

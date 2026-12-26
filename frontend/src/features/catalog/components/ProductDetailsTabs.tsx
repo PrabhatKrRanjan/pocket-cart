@@ -81,7 +81,7 @@ export function ProductDetailsTabs({
                   <ul className="space-y-2">
                     {product.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-ink">
-                        <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" weight="fill" />
+                        <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" weight="fill" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -133,7 +133,7 @@ export function ProductDetailsTabs({
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-surface-subtle/40 p-5">
-                <ShieldCheckIcon className="h-6 w-6 text-emerald-600" weight="duotone" />
+                <ShieldCheckIcon className="h-6 w-6 text-ink-secondary" weight="duotone" />
                 <h3 className="mt-2.5 text-sm font-bold text-ink">Warranty Coverage</h3>
                 <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
                   {activeOffer?.warranty ?? '1 year official brand warranty'} included with digital tax invoice inside your order history.

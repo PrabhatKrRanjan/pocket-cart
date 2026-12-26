@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { defineForm } from '@/components/form/types';
 
-export const trackingUpdateSchema = z.object({
+const trackingUpdateSchema = z.object({
   status: z.enum([
     'PLACED',
     'CONFIRMED',
@@ -56,7 +56,7 @@ export const trackingUpdateForm = defineForm({
   ],
 });
 
-export const sellerSchema = z.object({
+const sellerSchema = z.object({
   name: z.string().trim().min(2, 'Seller name is required.'),
   tagline: z.string().trim().min(4, 'Add a short seller tagline.'),
   dispatchCity: z.string().trim().min(2, 'Dispatch city is required.'),
@@ -89,7 +89,7 @@ export const sellerForm = defineForm({
   ],
 });
 
-export const categorySchema = z.object({
+const categorySchema = z.object({
   name: z.string().trim().min(2, 'Category name is required.'),
   imageUrl: z.string().trim().url('Enter a valid image URL.'),
   bannerTag: z.string().trim().optional().default('New'),
@@ -119,7 +119,7 @@ export const categoryForm = defineForm({
   ],
 });
 
-export const importDummySchema = z.object({
+const importDummySchema = z.object({
   source: z.enum(['dummyjson', 'platzi']),
   limit: z.coerce.number().int().min(1).max(30),
   category: z.string().trim().optional().default(''),

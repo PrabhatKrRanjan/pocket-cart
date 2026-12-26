@@ -126,7 +126,7 @@ export function ProductRail({
           aria-valuenow={Math.round(thumb.leftPct)}
           tabIndex={0}
           onClick={handleTrackClick}
-          className="relative h-1.5 w-full cursor-pointer overflow-hidden rounded-full bg-ink/[0.07]"
+          className="relative h-1 w-full cursor-pointer overflow-hidden rounded-full bg-border"
         >
           <div
             style={cssVars({

@@ -30,7 +30,7 @@ export interface UserDTO {
   createdAt: string;
 }
 
-export function toAddressDTO(addr: AddressSubdoc): AddressDTO {
+function toAddressDTO(addr: AddressSubdoc): AddressDTO {
   return {
     id: String(addr._id ?? ''),
     label: addr.label,

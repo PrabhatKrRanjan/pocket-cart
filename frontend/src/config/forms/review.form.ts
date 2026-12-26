@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { defineForm } from '@/components/form/types';
 
-export const reviewSchema = z.object({
+const reviewSchema = z.object({
   rating: z.coerce.number().int().min(1).max(5),
   title: z.string().trim().min(2, 'Add a short headline.'),
   comment: z.string().trim().min(8, 'Share at least 8 characters of feedback.'),

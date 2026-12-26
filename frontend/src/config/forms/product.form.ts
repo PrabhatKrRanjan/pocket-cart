@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineForm, type FormConfig } from '@/components/form/types';
 import type { SelectOption } from '@/components/ui/Select';
 
-export const productSchema = z
+const productSchema = z
   .object({
     title: z.string().trim().min(3, 'Title must be at least 3 characters.'),
     brand: z.string().trim().min(2, 'Brand is required.'),
@@ -35,7 +35,7 @@ export const productSchema = z
 
 export type ProductFormValues = z.infer<typeof productSchema>;
 
-export const PRODUCT_FORM_DEFAULTS: ProductFormValues = {
+const PRODUCT_FORM_DEFAULTS: ProductFormValues = {
   title: '',
   brand: '',
   sku: '',

@@ -59,7 +59,7 @@ export interface NormalizedExternalProduct {
   reviews: Array<{ rating: number; comment: string; reviewerName: string }>;
 }
 
-export function cleanImageUrls(urls: string[]): string[] {
+function cleanImageUrls(urls: string[]): string[] {
   return Array.from(
     new Set(
       urls
@@ -69,14 +69,14 @@ export function cleanImageUrls(urls: string[]): string[] {
   );
 }
 
-export function formatSlugTitle(slug: string): string {
+function formatSlugTitle(slug: string): string {
   return slug
     .split('-')
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
 }
 
-export function normalizeDummyJsonProduct(p: DummyJsonProduct): NormalizedExternalProduct {
+function normalizeDummyJsonProduct(p: DummyJsonProduct): NormalizedExternalProduct {
   const images = cleanImageUrls([...(p.images ?? []), ...(p.thumbnail ? [p.thumbnail] : [])]);
   const categorySlug = slugify(p.category || 'general');
   return {
@@ -104,7 +104,7 @@ export function normalizeDummyJsonProduct(p: DummyJsonProduct): NormalizedExtern
   };
 }
 
-export function normalizePlatziProduct(p: PlatziProduct): NormalizedExternalProduct {
+function normalizePlatziProduct(p: PlatziProduct): NormalizedExternalProduct {
   const images = cleanImageUrls(p.images ?? []);
   const categoryName = p.category?.name ?? 'Lifestyle';
   const categorySlug = slugify(p.category?.slug ?? categoryName);

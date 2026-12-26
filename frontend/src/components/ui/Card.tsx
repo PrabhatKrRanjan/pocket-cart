@@ -7,5 +7,5 @@ export interface CardProps {
 }
 
 export function Card({ className, children }: CardProps) {
-  return <div className={cn('ceramic-card', className)}>{children}</div>;
+  return <div className={cn('surface-card', className)}>{children}</div>;
 }
