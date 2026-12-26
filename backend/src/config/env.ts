@@ -33,5 +33,7 @@ if (!parsed.success) {
 }
 
 export const env = Object.freeze(parsed.data);
+export const isDev = env.NODE_ENV === 'development';
 export const isProd = env.NODE_ENV === 'production';
 export const isTest = env.NODE_ENV === 'test';
+export const isCorsDefault = !process.env.CORS_ORIGINS;
