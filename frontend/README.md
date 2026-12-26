@@ -2,7 +2,7 @@
 
 Config-driven **React 19 + TypeScript (strict) + Vite 7 + Tailwind CSS v4 + Redux Toolkit / RTK Query** single-page application for PocketCart.
 
-> See the [root README](../README.md) for monorepo setup, live deployment URLs, and demo accounts.
+> **Live Demo**: [https://pocket-cart.pages.dev/](https://pocket-cart.pages.dev/) · **Live API**: [https://pocket-cart.onrender.com](https://pocket-cart.onrender.com) · See the [root README](../README.md) for monorepo setup and demo accounts.
 
 ---
 

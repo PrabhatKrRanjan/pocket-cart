@@ -2,7 +2,7 @@
 
 Layered **Express 5 + TypeScript + MongoDB (Mongoose 8) + Socket.IO** REST & realtime API server powering the PocketCart marketplace.
 
-> See the [root README](../README.md) for monorepo setup, live deployment URLs, and demo accounts.
+> **Live Demo**: [https://pocket-cart.pages.dev/](https://pocket-cart.pages.dev/) · **Live API**: [https://pocket-cart.onrender.com/health/ready](https://pocket-cart.onrender.com/health/ready) · See the [root README](../README.md) for monorepo setup and demo accounts.
 
 ---
 

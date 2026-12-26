@@ -1,14 +1,16 @@
 # PocketCart
 
+**[Try the Live Demo → https://pocket-cart.pages.dev/](https://pocket-cart.pages.dev/)**
+
 **PocketCart** is a full-stack e-commerce marketplace inspired by **Myntra × Flipkart**, built with a strict layered Node.js/Express 5/TypeScript/MongoDB backend and a config-driven React 19/Vite 7/Tailwind CSS v4/RTK Query frontend. It features a warm-terracotta **Quiet Retail** UI, mobile-first navigation, Flipkart-style split-pane category browsing, multi-seller price comparison, live Socket.IO product chat and order tracking, region-based multi-currency pricing (default INR `₹`), free PIN/postal code address auto-fill, and a role-guarded Seller & Admin Portal.
 
 ## Live Deployments
 
 | Service | Platform | URL |
 | :--- | :--- | :--- |
-| **Storefront (Frontend)** | Cloudflare Pages | https://pocket-cart.pages.dev |
-| **API & Socket.IO (Backend)** | Render | https://pocket-cart.onrender.com |
-| **Health Check** | Render | https://pocket-cart.onrender.com/health/ready |
+| **Storefront (Frontend)** | Cloudflare Pages | [https://pocket-cart.pages.dev/](https://pocket-cart.pages.dev/) |
+| **API & Socket.IO (Backend)** | Render | [https://pocket-cart.onrender.com](https://pocket-cart.onrender.com) |
+| **Health Check** | Render | [https://pocket-cart.onrender.com/health/ready](https://pocket-cart.onrender.com/health/ready) |
 | **Database** | MongoDB Atlas | `pocket_cart` |
 
 ---
