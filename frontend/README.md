@@ -39,7 +39,6 @@ src/
 
 | Variable | Default | Notes |
 | :--- | :--- | :--- |
-| `VITE_APP_NAME` | `PocketCart` | Display name |
-| `VITE_API_BASE_URL` | `/api/v1` | REST base URL (proxied in dev) |
-| `VITE_API_TIMEOUT_MS` | `15000` | Request timeout in ms |
-| `VITE_SOCKET_URL` | `http://localhost:4000` | Socket.IO server origin |
+| `VITE_API_BASE_URL` | `/api/v1` | REST base URL (proxied in dev; set Render URL + `/api/v1` on Cloudflare) |
+| `VITE_API_TIMEOUT_MS` | `15000` | Optional request timeout in ms |
+| `VITE_SOCKET_URL` | *(auto-derived)* | Optional override; derived automatically from `VITE_API_BASE_URL` origin |

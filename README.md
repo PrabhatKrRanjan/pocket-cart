@@ -15,10 +15,10 @@ Full-stack e-commerce marketplace featuring a Myntra × Flipkart-inspired storef
    mkdir -p .data/mongodb
    mongod --dbpath .data/mongodb --bind_ip 127.0.0.1 --port 27017 --logpath .data/mongodb.log
    ```
-2. **Backend** (`http://localhost:4000`):
+2. **Backend** (`http://localhost:3000`):
    ```bash
    cd backend
-   cp .env.example .env   # set MONGODB_URI (local or Atlas) and a 32+ char JWT_ACCESS_SECRET
+   cp .env.example .env   # set MONGO_URI (local or Atlas) and a 32+ char JWT_ACCESS_SECRET
    npm install
    npm run db:migrate     # syncs all indexes + seeds demo accounts, sellers & catalog (idempotent)
    npm run dev
@@ -29,7 +29,7 @@ Full-stack e-commerce marketplace featuring a Myntra × Flipkart-inspired storef
 - `npm run db:migrate` — syncs all collection indexes, backfills defaults, seeds demo accounts/sellers, and imports the catalog (safe to re-run).
 - `npm run db:migrate:indexes` — syncs indexes and backfills only (no demo data — ideal for clean production Atlas databases).
 - `npm run db:migrate:offline` — syncs indexes and seeds using the local offline fallback (no external API fetch).
-3. **Frontend** (`http://localhost:5173`, proxies `/api` and `/socket.io` to port `4000`):
+3. **Frontend** (`http://localhost:5173`, proxies `/api` and `/socket.io` to port `3000`):
    ```bash
    cd frontend
    cp .env.example .env

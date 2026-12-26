@@ -8,9 +8,9 @@ export default defineConfig({
     testTimeout: 15_000,
     env: {
       NODE_ENV: 'test',
-      PORT: '4001',
+      PORT: '3001',
       LOG_LEVEL: 'silent',
-      MONGODB_URI: 'mongodb://127.0.0.1:27017/pocket_cart_test',
+      MONGO_URI: 'mongodb://127.0.0.1:27017/pocket_cart_test',
       JWT_ACCESS_SECRET: 'test-jwt-secret-key-at-least-32-characters-long',
       JWT_ACCESS_TTL: '15m',
       REFRESH_TOKEN_TTL_DAYS: '30',

@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "description": "PocketCart — Full-stack e-commerce platform (Myntra x Flipkart depth)",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "db:start": "mkdir -p .data/mongodb && mongod --dbpath .data/mongodb --bind_ip 127.0.0.1 --port 27017 --logpath .data/mongodb.log --fork",
     "db:migrate": "npm --prefix backend run db:migrate",

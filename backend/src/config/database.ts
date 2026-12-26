@@ -4,7 +4,7 @@ import { logger } from './logger.js';
 
 mongoose.set('strictQuery', true);
 
-export async function connectDatabase(uri: string = env.MONGODB_URI): Promise<void> {
+export async function connectDatabase(uri: string = env.MONGO_URI): Promise<void> {
   if (mongoose.connection.readyState === 1) return;
   await mongoose.connect(uri, {
     dbName: env.MONGO_DB_NAME,

@@ -14,11 +14,11 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:4000',
+        target: 'http://localhost:3000',
         changeOrigin: true,
       },
       '/socket.io': {
-        target: 'http://localhost:4000',
+        target: 'http://localhost:3000',
         ws: true,
       },
     },
@@ -43,10 +43,8 @@ export default defineConfig({
     css: false,
     setupFiles: ['./src/test-utils/setup.ts'],
     env: {
-      VITE_APP_NAME: 'PocketCart',
-      VITE_API_BASE_URL: 'http://localhost:4000/api/v1',
+      VITE_API_BASE_URL: 'http://localhost:3000/api/v1',
       VITE_API_TIMEOUT_MS: '15000',
-      VITE_SOCKET_URL: 'http://localhost:4000',
     },
   },
 });

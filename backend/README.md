@@ -42,13 +42,13 @@ Validated at boot in `src/config/env.ts`:
 | Variable | Default | Notes |
 | :--- | :--- | :--- |
 | `NODE_ENV` | `development` | `development` \| `test` \| `production` |
-| `PORT` | `4000` | HTTP + Socket.IO port |
+| `PORT` | `3000` | HTTP + Socket.IO port |
 | `LOG_LEVEL` | `info` | Pino log level |
-| `MONGODB_URI` | *required* | MongoDB connection string |
+| `MONGO_URI` | *required* | MongoDB connection string |
 | `MONGO_DB_NAME` | `pocket_cart` | Explicit DB name passed to Mongoose |
 | `JWT_ACCESS_SECRET` | *required* | Minimum 32 characters |
-| `JWT_ACCESS_TTL` | `15m` | Access token lifetime |
+| `JWT_ACCESS_TTL` | `1d` | Access token lifetime |
 | `REFRESH_TOKEN_TTL_DAYS` | `30` | HTTP-only refresh cookie lifetime |
-| `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed origins |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed origins (set your Cloudflare URL in production) |
 | `RATE_LIMIT_WINDOW_MS` | `900000` | Rate limiter window (15 min) |
 | `RATE_LIMIT_MAX` | `1000` | Max requests per IP per window |
