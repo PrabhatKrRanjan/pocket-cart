@@ -1,0 +1,16 @@
+{
+  "name": "pocket-cart",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PocketCart — Full-stack e-commerce platform (Myntra x Flipkart depth)",
+  "scripts": {
+    "db:start": "mkdir -p .data/mongodb && mongod --dbpath .data/mongodb --bind_ip 127.0.0.1 --port 27017 --logpath .data/mongodb.log --fork",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "db:migrate:indexes": "npm --prefix backend run db:migrate:indexes",
+    "db:migrate:offline": "npm --prefix backend run db:migrate:offline",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "verify": "npm --prefix backend run verify && npm --prefix frontend run verify"
+  }
+}

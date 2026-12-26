@@ -1,0 +1,54 @@
+# Dependencies & lockfiles
+node_modules/
+package-lock.json
+
+# Build & caches
+dist/
+build/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Local database, dumps & uploads
+.data/
+dump/
+uploads/
+
+# Environment variables & local secrets (keep example templates)
+.env
+.env.*
+!.env.example
+!.env.test.example
+*.local
+*.pem
+*.key
+*.crt
+
+# Testing & coverage
+coverage/
+
+# Logs & runtime files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+
+# OS, editor & temp files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+tmp/

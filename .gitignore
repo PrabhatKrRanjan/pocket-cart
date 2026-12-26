@@ -1,0 +1,42 @@
+# Dependencies & lockfiles
+node_modules/
+package-lock.json
+
+# Build & caches
+dist/
+dist-ssr/
+build/
+.vite/
+.cache/
+.eslintcache
+*.tsbuildinfo
+vite.config.*.timestamp-*
+
+# Local database, dumps & uploads
+.data/
+dump/
+uploads/
+
+# Environment variables & local secrets (keep example templates)
+.env
+.env.*
+!.env.example
+
+# Logs & runtime files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+
+# OS, editor & temp files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
